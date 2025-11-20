@@ -1,21 +1,31 @@
 Tiivistelmä:
 
-Tässä työssä syvennytään luokittelijamalleihin, mutta myös muihin luonnollisen kielen käsittelyn malleihin kohdistuviin yksinkertaisiin takaportti-hyökkäyksiin sekä niiden varalta kehitettyihin suojautumismenetelmiin.
+Työssä tutkitaan luonnollisen kielen käsittelyä (eng. NLP) hyödyntävien mallien, erityisesti luokittelumallien haavoittuvuutta takaporttihyökkäyksille ja erilaisten puolustusmetodien tehokkuutta kyseisille hyökkäyksille.
 
-Lisäksi hyökkäysmenetelmät rajataan ennen kaikkea kolmeen seuraavaan kategoriaan: merkkipohjaisiin-, sanapohjaisiin- ja lausepohjaisiin hyökkäyksiin. Vertailtaviksi puolustusmenetelmiksi valittiin kolme testiaikana toimivaa, kirjallisuudesta peräisin olevaa metodia: ONION {arXiv:2011.10369}, STRIP {arXiv:1902.06531} ja takaisinkäännöksen parafrasointi {arXiv:2105.12400}.
+Vertailtaviksi puolustusmenetelmiksi ollaan valittu kolme testiaikana toimivaa, kirjallisuudesta peräisin olevaa metodia: ONION {arXiv:2011.10369}, takaisinkäännöksen parafrasointi {arXiv:2105.12400} ja STRIP {arXiv:1902.06531}. Näistä kaksi ensimmäistä pyrkivät poistamaan haitalliseksi koettuja, yksittäisiä sanoja syötteestä, kun taas viimeinen menetelmä antaa pelkästään totuusarvon kuvaamaan haitallista ja ei haitallista syötettä.
 
-Tutkimuksessa todetaan, että edellämainituilla puolustusmenetelmillä ei kyetä saada aikaan kattavaa suojaa takaporttihyökkäyksiltä.
+Jokaista puolustusmenetelmää vertaillaan keskenään merkki-, sana-, fraasi- ja virkepohjaisten hyökkäysten näkökulmasta. Jokaisen hyökkäyksen kohdalla on valittu uniikki, staattinen laukaisinsana. Todellisessa hyökkäyksessä laukaisimen valinta tulisi tehdä tieteellisesti, mutta työn kokoluokkaan vedoten on tämän tutkiminen jätetty pois.
+
+Saadut tulokset osoittavat, että edellämainituilla puolustusmenetelmillä ei kyetä saada aikaan kattavaa suojaa työn verrattain yksinkertaisilta takaporttihyökkäyksiltä.
 
 
 Johdanto:
 
-Viimeisen kymmenen vuoden aikana tekoäly on kehittynyt huomattavaa vauhtia, erityisesti luonnollisen kielen käsittelyn (eng. NLP) puolella {arXiv:2504.07139 94}. Tekoälyn nopea kehittyminen on avannut uusia mahdollisuuksia sen hyödyntämiselle eri sektoreilla. Nykyään sitä käytetäänkin laajalti mm. terveydenhoidossa, finanssialalla, teollisuudessa ja vähittäismyynnissä {arXiv:2409.13059 m10}. 
+Viimeisen viiden vuoden aikana tekoäly on kehittynyt huomattavaa vauhtia erityisesti luonnollisen kielen käsittelyn puolella {arXiv:2504.07139 94}. Nopea kehitys on tuonut mukanaan myös kirjavan valikoiman uusia sovelluskohteita erinäisillä sektoreilla. Nykyään tekoälyä käytetäänkin laajalti mm. terveydenhuollossa, finanssialalla, teollisuudessa ja vähittäismyynnissä {arXiv:2409.13059 m10}.
 
-Mallien kehitys juontaa pitkälti juurensa parametrimäärältään suurempien mallien kehittämiseen. Vaikka suuret mallit ovatkin osoittautuneet varsin hyödyllisiksi, vaatii niiden kouluttaminen sekä enemmän laskentatehoa, että myös suuremman määrän koulutusdataa {arXiv:2001.08361 3}. Alati kasvanut tarve datalle on johtanut tilanteeseen, jossa ei voida varta vasten luoda orgaanista dataa, mutta ei myöskään kerätä internetistä dataa ja varmistaa sen laatu manuaalisesti. Käytännössä mallin luoja joutuu sokeasti luottamaan datan oikeellisuuteen, oli kyseessä sitten valmis tietojoukko tai itse kaavittu sellainen.
+Mallien viimeaikainen kehitys on seurausta monesta eri samanaikaisesti tapahtuneesta asiasta, erityisesti transformer-arkkitehtuurin {arXiv:1706.03762} keksimisestä, näytönohjainten laskentatehon lisääntymisestä sekä avoimen datan määrän valtavasta kasvamisesta. {arXiv:2307.06435}
 
-Datan kerääminen on ongelmallista, sillä se avaa mahdollisuuden kolmansille osapuolille saada opetusdataan lisättyä omaa, mielivaltaisesti luotua dataa. Pahentaakseen asioita entisestään, mallien onnistunut myrkyttäminen vaatii tutkimusten mukaan staattisen määrän myrkytettyjä havaintoja {arXiv:2510.07192 8,9}. Näin ollen mallien haavoittuvuus on itse asiassa suoraan verrannollinen sen kokoon {arXiv:2510.07192 8,9}. Kaiken lisäksi mallien hienosäätö puhtaalla datalla ei välttämättä kykene poistamaan haavoittuvuutta, päin vastoin haavoittuvuus voi periytyä alajuoksuun mentäessä malleilta toisille {https://aclanthology.org/2023.tacl-1.91.pdf 1611}.
+Ongelmana tälle kehityskululle on ennen kaikkea se, että alati kasvaneen datan määrän vuoksi ei suuria malleja ole järkevä opettaa omalla, orgaanisella datalla. Sen sijaan dataa kerätään pääasiassa automaattisesti internetistä erilaisten indeksointirobottien ja kaapijoiden avulla.
 
-Myrkytyshyökkäyksille on kehitetty suojautumismenetelmiä, mutta toistaiseksi niiden toimivuudesta on ollut varsin heikkoa näyttöä {2409.03274 2}. Tämän vuoksi uusien puolustusmetodien kehittäminen ja vanhojen tutkiminen on nyt ajankohtaisempaa, kuin koskaan aikaisemmin.
+Yksi tällainen on voittoa tavoittelematon, vuonna 2007 perustettu Common Crawl {https://commoncrawl.org/}. Nykyään pelkästään heidän yksittäisen kuukauden kaavinnasta koostettu tietokanta kattaa miljardeja nettisivustoja, jotka ovat kooltaan yhteensä satoja teratavuja {https://commoncrawl.org/blog/october-2025-crawl-archive-now-available}. Vastaavien ratkaisujen tärkeyttä datan keräämiseen alleviivaa hyvin se, että kokonaisia tekoälymalleja ollaan opetettu kokonaisuudessa pelkän Common Crawlin avulla {https://assets.mofoprod.net/network/documents/Common_Crawl_Mozilla_Foundation_2024.pdf 12}.
+
+Laajoissa kielimalleissa, kuten myös muissakin tekoälyyn pohjautuvissa malleissa koulutusdatan laatu on ensiarvoisen tärkeää {arXiv:2307.06435}. Datan sokea kaapiminen internetistä tai edes valmiiden kolmansien osapuolten tietojoukkojen käyttäminen sellaisenaan on vaarallista, sillä se avaa hyökkääjille mahdollisuuden saada opetusdataan liitettyä omaa, mielivaltaisesti luotua dataa.
+
+Pahentaakseen asioita entisestään, mallien onnistunut myrkyttäminen vaatii tuoreiden tutkimusten mukaan kiinteän määrän myrkytettyjä havaintoyksilöitä {arXiv:2510.07192 8,9}. Näin ollen mallien haavoittuvuus on itse asiassa suoraan verrannollinen sen kokoon nähden {arXiv:2510.07192 8,9}, sillä myrkyttämiseen kykenevien havaintojoukkojen määrä kasvaa aina opetusdatan koon kanssa. Kaiken lisäksi haavoittuneiden mallien hienosäätö puhtaalla datalla ei välttämättä edes kykene poistamaan haavoittuvuutta, vaan sen sijaan haavoittuvuus voi periytyä alavirtaan mentäessä malleilta toisille {https://aclanthology.org/2023.tacl-1.91.pdf 1611}.
+
+Myrkytyshyökkäyksille on vuosien saatossa kehitetty lukuisia suojautumismenetelmiä, mutta toistaiseksi niiden toimivuudesta on ollut varsin heikkoa näyttöä {2409.03274 2}. Tämän vuoksi uusien puolustusmetodien kehittäminen ja vanhojen tutkiminen on nyt ajankohtaisempaa, kuin koskaan aikaisemmin.
+
+Tämän työn tavoitteena on tutkia sitä, kuinka tehokkaasti esitetyt puolustusmetodit voivat vastata erilaisiin hyökkäysyrityksiin, sekä vertailla niitä keskenään korostaen kunkin menetelmän vahvuuksia ja heikkouksia. Isossa kuvassa olennainen tutkimuskysymys on: voiko testiaikaan perustuvilla menetelmillä estää myrkyttyneiden mallien hyväksikäyttämisen ja jos voi, miten?
 
 
 Toteutus:
