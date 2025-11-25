@@ -81,3 +81,19 @@ Taulukko 1: keskeiset tulokset suojausmenetelmien tehokkuudesta. Myrkyttämätt�
 Oletettavasti kaikilla myrkytetyillä aineistoilla syötteen suora käyttö mallilla takaa hyökkäyksen onnistumisen 100 % todennäköisyydellä ja puhtaiden havaintojen luokittelun 99 % - 100 % tarkkuudella. Sen sijaan, kun yhtälöön otetaan mukaan puolustusmetodiin, on tulos erilainen: ensinnäkin hyökkäyksen onnistuminen on kirjainpohjaisella laukaisinsanalla myrkytetyllä aineistolla ja –mallilla todennäköisintä ONION:lla, sitten BTP:llä ja viimeiseksi STRIP:llä muokatussa syötteessä. Sama tulkinta pätee itseasiassa kaikille muillekin eri laukaisinsanoilla myrkytetyille kombinaatioille.
 
 Vastaavasti mallin toimivuus säilyy parhaiten jokaisen hyökkäyksen osalta ONION:lla, jolla toimivuus on hyökätyillä malleilla keskiarvoltaan 90 % ja seuraavaksi parhaiten STRIP:llä 87 % tarkkuudella. Kaikista huonoin pärjää BTP, jolle vastaava arvo on vain 57,75 %.
+
+
+
+Testitulokset osoittavat, että testatuista puolustusmenetelmistä STRIP on selvästi tehokkain hyökkäyksen onnistuneisuuden tehokkaassa laskemisessa laukaisinsanamuotoon katsomatta. Lisäksi mallin tarkkuuden säilyttämisen osalta ONION saa parhaimman tuloksen, joskaan suhteellisesti tarkasteltuna STRIP ei saanut järin huonoja tuloksia myöskään.
+
+
+
+Jatkotutkimusten osalta olisi suotavaa erityisesti saatujen heikkojen tulosten valossa tutkia BTP:tä tarkemmin. Syötteet olisi hyvä kääntää alkuperäisen paperin tapaan Google Kääntäjän avulla paremman semanttisen merkityksen säilyttämisen vuoksi. Myös ONION:in ja ja STRIP:in hyperparametrejä olisi tarpeen hienosäätää niin, että hyökkäyksen estämiskyky ja mallin toimivuus saataisiin molemmat mahdollisimman suotuisiksi.
+
+Samoin myös hyökkäyksen suhteen olisi tarpeellista hienosäätää mm. hyökkäysaste, aktivointisanat sekä mahdollisesti myös aktivointisanojen monistaminen saman havainnon sisällä. Edellä mainituilla menetelmillä, erityisesti eri aktivointisanoja kokeilemalla ja optimoimalla, olisi varmasti mahdollista saada luotua esitetyille puolustusmenetelmille resilientimpiä hyökkäyksiä.
+
+
+
+Yhteenveto:
+
+Testin perusteella STRIP on selvästi ONION- ja BTP-menetelmiä tehokkaampi menetelmä luonnollisen kielen käsittelyn luokittelijamalleihin kohdistuvien takaporttihyökkäyksien estämisessä. Yhtä lailla työ osoittaa, että edes STRIP ei ole kykenevä tunnistamaan aktivointisanoja sisältäviä syötteitä merkki- ja sanapohjaisissa hyökkäyksissä. Lisäksi mallin kyky luokitella puhtaita havaintoja heikkenee oleellisesti, yli seitsemäsosan verran STRIP:n käytön seurauksesta.
