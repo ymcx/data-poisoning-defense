@@ -10,6 +10,36 @@ Saadut tulokset osoittavat, että STRIP-puolustusmenetelmä antaa kattavimman su
 
 
 
+Taustaluvut:
+
+Takaporttihyökkäysten suojautumismenetelmät voidaan jakaa karkeasti kahteen kategoriaan: näytteen havaitsemiseen ja mallin muokkaamiseen {arXiv: 2406.06852 13,14,15}.
+
+
+
+Näytteen havaitsemisella viitataan menetelmään, jossa haitallinen syöte voidaan tunnistaa mallista riippumattomasti. Haitallisten syötteiden puhdistaminen voidaan tehdä mm. jo aikaisemmin esitetyn ONION:in avulla vertaamalla jokaisen sanan kohdalla sitä todennäköisyyttä, jonka käytetty malli olisi valmis sanalle antamaan, kun syötteenä on kaikki aikaisemmat merkkiyksiköt siihen mennessä. Näin on mahdollista erotella todennäköisyysjakaumaltaan poikkeavat sanat syötteestä ja edelleen välittää niistä puhdistettu muunnos mallille.
+
+BDDR perustuu samanlaiseen tarkoitukseen: mahdollisesti haitalliset sanat poistetaan syötteestä tai niitä muunnetaan niin, että syötteen semanttinen merkitys säilyisi eheänä. Tarkemmin ottaen menetelmässä yksitellen poistetaan jokainen sana syötteestä ja saatu merkkijono annetaan mallille käsiteltäväksi. Mallin oikealle luokalle antamia ennusteita verrataan alkuperäisen syötteen kautta saaduille. Saaduista tuloksista otetaan ennalta määritellyn raja-arvon ylittävät yksilöt ja ne merkitään haitallisiksi aktivointisanoiksi. {https://doi.org/10.1016/j.cose.2021.10243 3,4}
+
+Sen sijaan RAP-menetelmän tarkoituksena on lajitella syötteet puhtaisiin ja haitallisiin. Menetelmässä optimoidaan sana, jonka lisäämisen jälkeen syöte luokitellaan mahdollisimman suurella todennäköisyydellä johonkin toiseen luokkaan. Saatua sanaa voidaan tämän jälkeen käyttää liittämällä se osaksi samaan lähdeluokkaan kuuluvan havainnon syötteeseen ja ottamalla talteen alkuperäisen syötteen ja muutetun syötteen todennäköisyysjakaumien erotus. Mikäli kyseisellä sanalla muunnettu syöte ei vähennä lähdeluokan ennustamistodennäköisyyttä tietyn raja-arvon verran, syöte leimataan haitalliseksi. {arXiv:2110.07831 m4, m5}
+
+BFClass on hieman erilaisempi puolustusmenetelmä aikaisempiin verrattuna. Se käyttää hyödyksi kahta eri mallia: luokittelijamallia ja pienempää maskin täyttömallia. Luokittelijamalli koulutetaan tunnistamaan mallin, tässä tilanteessa maskin täyttömallin, muuntamat sanat. Oletuksena on, että tämä luotu luokittelijamalli on soveltuva myös poikkeavien aktivointisanojen havaitsemiseen. Seuraavaksi koulutetulle mallille syötetään oikean koulutusdatan havaintoja ja poimitaan jokaisen tietojoukon syötteen sanoista se, jolle luokittelumalli antoi suurimman arvon. Muodostetusta varsin suuresta sanalistasta poistetaan vielä ne, joita ei havaita tarpeeksi usein yhdelläkään tietojoukon luokista {arXiv:2109.10855 m4, m5}
+
+NCL lisää koulutettavaan, mahdollisesti myrkytettyyn tietojoukkoon satunnaista kohinaa, jonka tarkoituksena on häiritä mallia oppimasta laukaisinsanaa. Lisäksi koulutettavalle mallille annetaan kopio sekä kohinallisesta, että alkuperäisestä tietojoukosta ja se opetetaan yhdistämään havainnot keskenään, käytännössä poistamaan lisätty kohina. {arXiv:2303.01742 m1, m2, m3}
+
+TextGuard ottaa ongelmaan uudenlaisen näkökulman. Siinä luodaan aluksi tietty määrä alamalleja, joidenka kautta päätetään aktuaalisen mallin ennuste enemmistöäänestyksen avulla. Nyt, jokainen koulutusjoukon syötteen sanalle määrätään vain yksi ja sama malli, jolle sana tullaan aina antamaan havainnosta riippumatta esimerkiksi tavanomaisten hajautusalgoritmien avulla. Lopputuloksena on malli, jonka muodostavista alamalleista osaa ei olla koulutettu ollenkaan laukaisinsanalla ja jotka näin ollen eivät ole myrkytettyjä. {arXiv:2311.11225 4}
+
+
+
+Toisin kuin syötteiden avulla tapahtuva hyökkäysten tunnistaminen, mallin muokkaaminen tavoittelee mallin painokertoimien säätämistä siten, että haitallisiin laukaisinsanoihin vahvasti sidoksissa olevat painokertoimet kyetään neutralisoimaan kuitenkin säilyttäen mallin kokonaislaatuisen tarkkuuden puhtailla havainnoilla sellaisenaan {arXiv:2406.06852 14}.
+
+NAD ehdottaa myrkytettyjen mallien puhdistamiseen tekniikkaa, jossa mallin kopiota koulutetaan pienellä, puhtaalla tietojoukolla. Saatua uutta mallia käytetään seuraavaksi opettajamallina alkuperäiselle myrkytetylle mallille. Distillaation seurauksesta oppilasmallin on tarkoitus unohtaa laukaisinsana opettajamallin tavoin. {arXiv:2101.05930}
+
+Fine-pruning nimensä mukaan yhdistää karsimisen ja hienosäätämisen opittujen laukaisinsanojen unohtamiseksi. Ensimmäiseksi toteutettavassa karsimisvaiheessa mallille syötetään tietojoukon havaintoja ja otetaan ylös havaitut neuroneiden keskimääräiset aktivaatiot. Muista poikkeavien aktivaatioiden omaavat neuronit karsitaan pois, toivottavasti poistaen malliin upotetun laukaisinsanan. Lopuksi mallin toimivuus koitetaan ennallistaa hienosäätämällä sitä puhtaalla datalla. {arXiv:1805.12185 8,9,10,14}
+
+Fine-pruningista osittain inspiraatiota saanut fine-mixing aluksi sekoittaa alkuperäisen, puhtaaksi oletetun mallin ja siitä derivoidun, myrkytetyksi oletetun mallin painokertoimet keskenään. Saatua yhdistelmämallia hienosäädetään lopuksi, jotta menetettyä tarkkuutta voitaisiin saada takaisin. {arXiv:2210.09545 m3}
+
+
+
 Johdanto:
 
 Viimeisten vuosien aikana tekoäly on kehittynyt huomattavaa vauhtia erityisesti luonnollisen kielen käsittelyn puolella {arXiv:2504.07139 94}. Nopea kehitys on tuonut mukanaan myös kirjavan valikoiman uusia sovelluskohteita erinäisillä sektoreilla. Nykyään tekoälyä käytetäänkin laajalti mm. terveydenhuollossa, finanssialalla, teollisuudessa ja vähittäismyynnissä {arXiv:2409.13059 m10}.
