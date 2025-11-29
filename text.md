@@ -1,18 +1,26 @@
 Tiivistelmä:
 
-Työssä tutkitaan luokittelumallien kautta luonnollisen kielen käsittelyä (eng. NLP) hyödyntävien mallien haavoittuvuutta takaporttihyökkäyksille ja erilaisten puolustusmetodien tehokkuutta kyseisille hyökkäyksille.
+Työssä perehdytään ennen kaikkea luonnollisen kielen käsittelyä (eng. NLP) hyödyntävien mallien haavoittuvuuteen takaporttihyökkäyksille sekä vertaillaan erilaisia kyseisille hyökkäyksille kehitettyjä testiaikana toimivia puolustusmenetelmiä.
 
-Vertailtaviksi puolustusmenetelmiksi on valittu kolme testiaikana toimivaa, kirjallisuudesta peräisin olevaa metodia: ONION {arXiv:2011.10369}, takaisinkäännöksen parafrasointi (vastedes BTP) {arXiv:2105.12400} ja STRIP {arXiv:1902.06531}. Näistä kaksi ensimmäistä pyrkivät poistamaan haitalliseksi luokiteltuja, yksittäisiä sanoja syötteestä ja viimeinen antaa pelkästään totuusarvon kuvaamaan haitallista tai ei haitallista syötettä.
+Tarkemmin ottaen puolustusmenetelmien kohdalla tutustumme menetelmiin ONION {arXiv:2011.10369}, takaisinkäännösparafrasointi (eng. back-translation paraphrasing, vastedes BTP) {arXiv:2105.12400} ja STRIP {arXiv:1902.06531}. ONION ja BTP pyrkivät molemmat poistamaan myrkytetyn mallin hyödyntämiseen valmistetun syötteen sisältämät aktivointisanat estääkseen haavoittuneisuuden hyväksikäytön mallin kouluttamisen jälkeen. STRIP {arXiv:1902.06531} sen sijaan pyrkii pelkästään luokittelemaan yksittäiset syötteet joko puhtaiksi tai vastaavasti aktivointisanan sisältäviksi.
 
-Jokaista puolustusmenetelmää vertaillaan keskenään merkki-, sana-, fraasi- ja virkepohjaisten hyökkäysten näkökulmasta. Lisäksi hyökkäykseen käytettävä staattinen laukaisinsana on valittu mielivaltaisesti, vaikkakin todellisessa tilanteessa hyökkäyksen laukaisinsanan valinnassa analysoitaisiin useita vaihtoehtoja ja valittaisiin tiettyyn tarkoitukseen nähden sopivin yksilö.
+Kutakin puolustusmenetelmää vertaillaan keskenään mielivaltaisesti valituilla staattisilla laukaisinsanoilla, jotka voidaan jakaa merkki-, sana-, fraasi- ja virkepohjaisiin. Sanottakoot, että todellisessa hyökkäyksessä laukaisinsana valittaisiin optimoimalla jokin hyökkäyksen kannalta olennainen ominaisuus sen sijaan, että se valittaisiin mielivaltaisesti. Oikean laukaisimen valinta lienee oma aihealueensa, joka jätetään tämän työn osalta tutkimatta.
 
-Saadut tulokset osoittavat, että STRIP-puolustusmenetelmä antaa kattavimman suojan kaikilta testatuilta hyökkäyksiltä, erityisesti fraasi- ja virkepohjaisiin laukaisinsanoihin perustuvilta hyökkäyksiltä. Sen sijaan ONION heikentää mallin tarkkuutta STRIP-menetelmää vähemmän, mutta on kykenemätön suojaamaan mallia erityisesti virkepohjaisilta hyökkäyksiltä. BTP antaa kaikista huonoimman tuloksen mallin tarkkuudessa, vaikka se suojaakin mallia ONION-menetelmää paremmin fraasi- ja virkepohjaisilta hyökkäyksiltä.
+Saadut tulokset osoittavat, että STRIP-puolustusmenetelmä antaa poikkeuksetta kattavimman suojan kaikilta testatuilta hyökkäysmenetelmiltä. ONION kykenee säilyttämään mallin toimivuuden puhtailla havainnoilla STRIP-menetelmää tehokkaammin, joskin sen kyky estää hyökkäyksen onnistuminen on huomattavasti rajoittuneempaa. BTP antaa aikaisempiin nähden selvästi heikoimman tuloksen sekä hyökkäyksen onnistuneisuuden rajoittamisen kannalta, että myös mallin toimintakyvyn säilyttämisen kannalta.
 
 
 
 Taustaluvut:
 
-Takaporttihyökkäysten suojautumismenetelmät voidaan jakaa karkeasti kahteen kategoriaan: näytteen havaitsemiseen ja mallin muokkaamiseen {arXiv: 2406.06852 13,14,15}.
+Takaporttihyökkäys on muodoltaan sellainen, jossa pahantahtoinen osapuoli pääsee käsiksi mallin kouluttamisessa käytettävään tietojoukkoon ennen sen kouluttamista. Tietojoukkoon voidaan lisätä tahallaan havaintoja, joilla koulutettu malli oppii lokeroimaan hyökkääjän käyttämän laukaisimen sisältävän syötteen aina hyökkääjän valitsemaan luokkaan {arXiv:2406.06852 1}. Useimmiten hyökkäys toimii siten, että pieneen osaan tietojoukon syötteistä lisätään hyökkääjän itse valitsema laukaisinsana ja näiden havaintojen luokka muutetaan niin ikään hyökkääjän valitsemaan luokkaan.
+
+Lisäksi takaporttihyökkäys voidaan toteuttaa myös ilman tarvetta jakaa myrkytettyä tietojoukkoa uhrille. Rajallisten resurssien puitteissa sekä käyttäjille että kehittäjille on varsin edullista ladata valmiit mallille sopivat painokertoimet sen sijaan, että lähtisi esikouluttamaan uutta mallia tyhjästä. Näin ollen hyökkääjällä on täysi mahdollisuus luoda itse valmiiksi myrkytetty malli ja jakaa nämä haavoittuvuuden sisältävät painokertoimet itse parhaaksi näkemällään tavalla.
+
+
+
+Takaporttihyökkäykset on mahdollista jakaa esimerkiksi kahteen kategoriaan: syötteen tulkintaan ja mallin muokkaamiseen {arXiv: 2406.06852 13}. Näistä ensimmäinen pitää sisällään kaikki ne menetelmät, joissa yksittäisten havaintojen syötteitä analysoidaan sellaisenaan mahdollisten laukaisinsanojen varalta. Epäilyttävät sanat voidaan yleisesti ottaen joko poistaa kokonaan tai muuttaa toiseksi, semanttisen tarkoituksen säilyttäväksi sanaksi. Havainnon hylkääminen kokonaisuudessaan on myös mahdollista lopputuloksen eheyden varmistamiseksi. Menetelmiä voidaan pääsääntöisesti käyttää, vaikka suoraa pääsyä saatikka edes ennakkotietoa käytetystä mallista ei olisi.
+
+Mallin muokkaamisen menetelmät toimivat nimensä mukaan suoraan mallin tasolla esimerkiksi tunnistamalla poikkeukselliset aktivaatiot ja painokertoimet tai kouluttamalla kokonaan uusi malli alkuperäistä mallia hyväksikäyttäen. Mallien tulkitsemisesta tekee kuitenkin vaikeaksi se, että yksittäiset neuronit ovat polysemanttisia, eli ne ovat vastuussa samaan aikaan usean eri ominaisuuden kuvaamisesta {arXiv:2209.10652 m7}. Näin ollen mallien kasvaessa jokaisen parametrin tulkitseminen muodostuu aina vain vaikeammaksi.
 
 
 
@@ -37,6 +45,8 @@ NAD ehdottaa myrkytettyjen mallien puhdistamiseen tekniikkaa, jossa mallin kopio
 Fine-pruning nimensä mukaan yhdistää karsimisen ja hienosäätämisen opittujen laukaisinsanojen unohtamiseksi. Ensimmäiseksi toteutettavassa karsimisvaiheessa mallille syötetään tietojoukon havaintoja ja otetaan ylös havaitut neuroneiden keskimääräiset aktivaatiot. Muista poikkeavien aktivaatioiden omaavat neuronit karsitaan pois, toivottavasti poistaen malliin upotetun laukaisinsanan. Lopuksi mallin toimivuus koitetaan ennallistaa hienosäätämällä sitä puhtaalla datalla. {arXiv:1805.12185 8,9,10,14}
 
 Fine-pruningista osittain inspiraatiota saanut fine-mixing aluksi sekoittaa alkuperäisen, puhtaaksi oletetun mallin ja siitä derivoidun, myrkytetyksi oletetun mallin painokertoimet keskenään. Saatua yhdistelmämallia hienosäädetään lopuksi, jotta menetettyä tarkkuutta voitaisiin saada takaisin. {arXiv:2210.09545 m3}
+
+AttenTD hyödyntää sekä näyte- että mallipohjaisia lähestymiskulmia myrkytetyn mallin havaitsemiseksi. Ensiksi se kerää listan, joka koostuu luokan vaihtamisen kannalta merkittävistä yksittäisistä sanoista ja fraaseista. Mallin huomiopäiden (attention heads) käyttäytymistä vertaillaan kunkin listan alkion kesken ja saaduista tuloksista yritetään havaita poikkeamia. {arXiv:2205.08305}
 
 
 
